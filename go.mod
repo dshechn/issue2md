@@ -1,6 +1,6 @@
 module git.n.xiaomi.com/dshechn/issue2md
 
-go 1.25
+go 1.25.0
 
 require (
 	github.com/shurcooL/githubv4 v0.0.0-20260209031235-2402fdf4a9ed

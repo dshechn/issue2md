@@ -129,27 +129,27 @@
 
 > 目标：把各包串成可运行的 CLI。`cli.Run` 可测，`main` 极薄。
 
-- [ ] **T020** `[P]` — 实现 `config` 包：`Flags` 结构、`Config` 结构、`Load(flags) (Config, error)`，读取 `GITHUB_TOKEN` 环境变量（FR-AUTH-2），无全局变量（宪法 3.2）。
+- [x] **T020** `[P]` — 实现 `config` 包：`Flags` 结构、`Config` 结构、`Load(flags) (Config, error)`，读取 `GITHUB_TOKEN` 环境变量（FR-AUTH-2），无全局变量（宪法 3.2）。
   *文件*：`internal/config/config.go`
   *依赖*：T001
 
-- [ ] **T021** `[P]` — **[测试先行]** 为 `config.Load` 编写表格驱动测试（有/无 token、各 flag 组合）。→ Red。
+- [x] **T021** `[P]` — **[测试先行]** 为 `config.Load` 编写表格驱动测试（有/无 token、各 flag 组合）。→ Red。
   *文件*：`internal/config/config_test.go`
   *依赖*：T020
 
-- [ ] **T022** — 实现 `cli.Run(ctx, args, stdout, stderr) int`：解析 flags → `config.Load` → 构造带 oauth2 的 `*http.Client` → `github.NewClient` → `parser.Parse` → `Fetch` → `converter.Convert` → 写 stdout 或 `-o` 文件（FR-OUTPUT）。顶层捕获 error → stderr + 非零退出码（NFR-ERR）。
+- [x] **T022** — 实现 `cli.Run(ctx, args, stdout, stderr) int`：解析 flags → `config.Load` → 构造带 oauth2 的 `*http.Client` → `github.NewClient` → `parser.Parse` → `Fetch` → `converter.Convert` → 写 stdout 或 `-o` 文件（FR-OUTPUT）。顶层捕获 error → stderr + 非零退出码（NFR-ERR）。
   *文件*：`internal/cli/cli.go`
   *依赖*：T006, T011, T015, T020
 
-- [ ] **T023** — **[测试先行 / 端到端冒烟]** 为 `cli.Run` 编写测试，覆盖 spec §7.3 **AC-18**（无 `-o`→stdout）、**AC-19**（`-o file`→写文件且 stdout 空）。网络部分用注入的假 `Fetcher`（实现接口，非 mock 框架；或用集成 tag）。
+- [x] **T023** — **[测试先行 / 端到端冒烟]** 为 `cli.Run` 编写测试，覆盖 spec §7.3 **AC-18**（无 `-o`→stdout）、**AC-19**（`-o file`→写文件且 stdout 空）。网络部分用注入的假 `Fetcher`（实现接口，非 mock 框架；或用集成 tag）。
   *文件*：`internal/cli/cli_test.go`
   *依赖*：T022
 
-- [ ] **T024** `[P]` — 实现 CLI 入口 `main`：仅 `os.Exit(cli.Run(context.Background(), os.Args[1:], os.Stdout, os.Stderr))`。极薄，无业务逻辑。删除 `.gitkeep`。
+- [x] **T024** `[P]` — 实现 CLI 入口 `main`：仅 `os.Exit(cli.Run(context.Background(), os.Args[1:], os.Stdout, os.Stderr))`。极薄，无业务逻辑。删除 `.gitkeep`。
   *文件*：`cmd/issue2md/main.go`
   *依赖*：T022
 
-- [ ] **T025** `[P]` — 编写 `Makefile`：`test`（`go test ./...`）、`build`（构建 `cmd/issue2md`）、`web`（构建 `cmd/issue2mdweb`，本期可仅占位）。与 CLAUDE.md 的 `make test` / `make web` 对齐。
+- [x] **T025** `[P]` — 编写 `Makefile`：`test`（`go test ./...`）、`build`（构建 `cmd/issue2md`）、`web`（构建 `cmd/issue2mdweb`，本期可仅占位）。与 CLAUDE.md 的 `make test` / `make web` 对齐。
   *文件*：`Makefile`
   *依赖*：T024
 
