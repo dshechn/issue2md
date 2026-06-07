@@ -7,7 +7,7 @@ import (
 
 	"github.com/shurcooL/githubv4"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // uri 构造一个 githubv4.URI（测试辅助）。

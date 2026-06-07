@@ -15,7 +15,7 @@ import (
 
 	"golang.org/x/oauth2"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // newTestClient 构造集成测试用的 Client。

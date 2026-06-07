@@ -14,11 +14,11 @@ import (
 
 	"golang.org/x/oauth2"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/config"
-	"git.n.xiaomi.com/dshechn/issue2md/internal/converter"
-	"git.n.xiaomi.com/dshechn/issue2md/internal/github"
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
-	"git.n.xiaomi.com/dshechn/issue2md/internal/parser"
+	"github.com/dshechn/issue2md/internal/config"
+	"github.com/dshechn/issue2md/internal/converter"
+	"github.com/dshechn/issue2md/internal/github"
+	"github.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/parser"
 )
 
 const usage = `issue2md —— 将 GitHub Issue / PR / Discussion 转换为 Markdown

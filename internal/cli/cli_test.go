@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/config"
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/config"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // fakeFetcher 是实现了 github.Fetcher 接口的测试替身（接口替换，非 mock 框架，

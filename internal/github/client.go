@@ -10,7 +10,7 @@ import (
 
 	"github.com/shurcooL/githubv4"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // Fetcher 是「数据获取」的抽象边界（spec NFR-ARCH-1）。

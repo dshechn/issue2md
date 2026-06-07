@@ -29,7 +29,7 @@ make build          # 生成 bin/issue2md
 或直接用 `go install`：
 
 ```bash
-go install git.n.xiaomi.com/dshechn/issue2md/cmd/issue2md@latest
+go install github.com/dshechn/issue2md/cmd/issue2md@latest
 ```
 
 ## 使用

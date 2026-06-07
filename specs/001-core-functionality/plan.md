@@ -4,7 +4,7 @@
 - **角色**: 首席架构师
 - **日期**: 2026-06-07
 - **依据**: [`spec.md`](./spec.md) · [`api-sketch.md`](./api-sketch.md) · [`constitution.md`](../../constitution.md)
-- **模块路径**: `git.n.xiaomi.com/dshechn/issue2md`
+- **模块路径**: `github.com/dshechn/issue2md`
 
 > 模板说明：`.claude/templates/plan-template.md` 不存在，故采用本自定义结构：
 > 技术上下文 → 合宪性审查 → 项目结构 → 数据结构 → 接口设计 → 关键决策 → 风险 → 实施路线。
@@ -26,7 +26,7 @@
 ### 1.1 依赖清单（拟）
 
 ```
-git.n.xiaomi.com/dshechn/issue2md
+github.com/dshechn/issue2md
 ├── github.com/shurcooL/githubv4         // GraphQL 查询构建与执行
 ├── golang.org/x/oauth2                  // 携带 GITHUB_TOKEN 的 http.Client（githubv4 推荐搭配）
 └── （其余全部标准库）
@@ -223,7 +223,7 @@ import (
 	"context"
 	"net/http"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // Fetcher 是「数据获取」的抽象边界（spec NFR-ARCH-1）。
@@ -253,7 +253,7 @@ func (c *Client) Fetch(ctx context.Context, ref model.Ref) (*model.Thread, error
 ```go
 package converter
 
-import "git.n.xiaomi.com/dshechn/issue2md/internal/model"
+import "github.com/dshechn/issue2md/internal/model"
 
 type Options struct {
 	Reactions bool // --reactions
@@ -270,7 +270,7 @@ func Convert(t *model.Thread, opts Options) (string, error)
 ```go
 package parser
 
-import "git.n.xiaomi.com/dshechn/issue2md/internal/model"
+import "github.com/dshechn/issue2md/internal/model"
 
 // Parse 解析 GitHub URL → model.Ref（FR-URL-1/2/3）。
 // 忽略锚点/查询参数；非 github.com / 缺编号 / 非法 URL → error。

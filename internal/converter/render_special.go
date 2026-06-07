@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // renderReviews 渲染 PR 的 Reviews 节（spec §6.2 / FR-CONTENT-3）。

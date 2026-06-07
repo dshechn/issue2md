@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // renderFrontmatter 渲染顶部的 YAML frontmatter（spec §6 / FR-OUTPUT-3 / AC-17）。

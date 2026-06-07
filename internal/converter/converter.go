@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // timeLayout 是 spec FR-OUTPUT-4 规定的时间格式：精确到分。

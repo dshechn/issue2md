@@ -8,7 +8,7 @@ import (
 	"context"
 	"os"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/cli"
+	"github.com/dshechn/issue2md/internal/cli"
 )
 
 func main() {

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // segmentKinds 把 URL 路径中的类型段映射到 model.Kind。

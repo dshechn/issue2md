@@ -1,7 +1,7 @@
 # Tasks 001: 核心功能任务分解
 
 - **依据**: [`spec.md`](./spec.md) · [`plan.md`](./plan.md) · [`constitution.md`](../../constitution.md)
-- **模块路径**: `git.n.xiaomi.com/dshechn/issue2md`
+- **模块路径**: `github.com/dshechn/issue2md`
 
 ## 约定 (Conventions)
 

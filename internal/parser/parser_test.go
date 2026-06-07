@@ -3,7 +3,7 @@ package parser
 import (
 	"testing"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // TestParse 对齐 spec §7.1 的验收标准 AC-1~8。

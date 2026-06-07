@@ -6,7 +6,7 @@ import (
 
 	"github.com/shurcooL/githubv4"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // 本文件把 GraphQL 查询结构体翻译为领域模型 model.Thread。

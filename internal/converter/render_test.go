@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 func TestRenderReactions(t *testing.T) {

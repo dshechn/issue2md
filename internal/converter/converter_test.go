@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"git.n.xiaomi.com/dshechn/issue2md/internal/model"
+	"github.com/dshechn/issue2md/internal/model"
 )
 
 // tm 在固定时区构造时间，保证 golden 文件稳定可复现。
