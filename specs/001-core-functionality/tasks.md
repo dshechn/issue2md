@@ -20,26 +20,27 @@
 
 ### 依赖与模块初始化
 
-- [ ] **T001** — 在 `go.mod` 中添加依赖：`github.com/shurcooL/githubv4` 与 `golang.org/x/oauth2`（plan §1.1 / §6）。运行 `go mod tidy`，确认可下载。
+- [x] **T001** — 在 `go.mod` 中添加依赖：`github.com/shurcooL/githubv4` 与 `golang.org/x/oauth2`（plan §1.1 / §6）。运行 `go mod tidy`，确认可下载。
   *文件*：`go.mod` / `go.sum`
+  *备注*：依赖已验证可下载（githubv4 v0.0.0-20260209…、oauth2 v0.36.0）。但 `go mod tidy` 会移除尚无 `.go` 文件 import 的依赖，故 Phase 1 结束时 `go.mod` 仍仅含 `go 1.25.0`；依赖将在 **Phase 2（github 包 import githubv4）** 由 tidy 自动写回固化。这是 Go 的正确行为，非遗漏。
 
 ### 领域模型（model）
 
-- [ ] **T002** `[P]` — 创建领域模型。定义 `Kind` 及常量、`Ref`、`Thread`、`Comment`、`Review`、`ReviewState` 及常量、`User`、`Reactions`（plan §4）。仅此一文件，零 internal 依赖。
+- [x] **T002** `[P]` — 创建领域模型。定义 `Kind` 及常量、`Ref`、`Thread`、`Comment`、`Review`、`ReviewState` 及常量、`User`、`Reactions`（plan §4）。仅此一文件，零 internal 依赖。
   *文件*：`internal/model/model.go`
   *依赖*：T001
 
-- [ ] **T003** `[P]` — **[测试先行]** 为 `Reactions.Total()` 编写表格驱动测试（覆盖：全零→0、单项、多项求和）。此时 `Total()` 尚未实现 → Red。
+- [x] **T003** `[P]` — **[测试先行]** 为 `Reactions.Total()` 编写表格驱动测试（覆盖：全零→0、单项、多项求和）。此时 `Total()` 尚未实现 → Red。
   *文件*：`internal/model/model_test.go`
   *依赖*：T002
 
-- [ ] **T004** — 实现 `Reactions.Total() int`，使 T003 转 Green。
+- [x] **T004** — 实现 `Reactions.Total() int`，使 T003 转 Green。
   *文件*：`internal/model/model.go`
   *依赖*：T003
 
 ### URL 解析（parser）
 
-- [ ] **T005** `[P]` — **[测试先行]** 为 `parser.Parse` 编写表格驱动测试，**逐条对齐 spec §7.1 AC-1~8**：
+- [x] **T005** `[P]` — **[测试先行]** 为 `parser.Parse` 编写表格驱动测试，**逐条对齐 spec §7.1 AC-1~8**：
   - AC-1/2/3：issues/pull/discussions 正确识别类型与 number
   - AC-4：忽略 `#issuecomment-1` 锚点
   - AC-5：忽略 `?diff=split` 查询参数
@@ -50,7 +51,7 @@
   *文件*：`internal/parser/parser_test.go`
   *依赖*：T002（用 `model.Ref`）
 
-- [ ] **T006** — 实现 `parser.Parse(rawURL string) (model.Ref, error)`（plan §5.3，FR-URL-1/2/3），使 T005 全绿。错误用 `%w` 包装。
+- [x] **T006** — 实现 `parser.Parse(rawURL string) (model.Ref, error)`（plan §5.3，FR-URL-1/2/3），使 T005 全绿。错误用 `%w` 包装。
   *文件*：`internal/parser/parser.go`
   *依赖*：T005
 
