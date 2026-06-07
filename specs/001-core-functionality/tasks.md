@@ -61,27 +61,27 @@
 
 > 目标：实现 `Fetcher` 接口与 GraphQL 客户端。依 plan NFR-TEST：网络层用真实 API 集成测试（可跳过），数据翻译逻辑可用 fixture 测试。
 
-- [ ] **T007** — 定义 `Fetcher` 接口与 `Client` 骨架（`NewClient`、`Fetch` 方法签名 + 编译期断言 `var _ Fetcher = (*Client)(nil)`）。`Fetch` 暂返回 `errors.New("not implemented")`。（plan §5.1）
+- [x] **T007** — 定义 `Fetcher` 接口与 `Client` 骨架（`NewClient`、`Fetch` 方法签名 + 编译期断言 `var _ Fetcher = (*Client)(nil)`）。`Fetch` 暂返回 `errors.New("not implemented")`。（plan §5.1）
   *文件*：`internal/github/client.go`
   *依赖*：T002
 
-- [ ] **T008** `[P]` — 定义三种类型的 GraphQL query 结构体（issue / pullRequest / discussion），含 主楼、作者、reactions、评论连接（含分页 `pageInfo`/`endCursor`）；PR 额外含 `reviews`（仅总评）；Discussion 额外含 `answer`。（plan §4 字段映射、FR-FETCH）
+- [x] **T008** `[P]` — 定义三种类型的 GraphQL query 结构体（issue / pullRequest / discussion），含 主楼、作者、reactions、评论连接（含分页 `pageInfo`/`endCursor`）；PR 额外含 `reviews`（仅总评）；Discussion 额外含 `answer`。（plan §4 字段映射、FR-FETCH）
   *文件*：`internal/github/query.go`
   *依赖*：T007
 
-- [ ] **T009** `[P]` — 编写 GraphQL 响应 → `*model.Thread` 的翻译函数（如 `toThread`），含 reactions 映射、User 的 Login/URL、Discussion `AnsweredCommentID` 匹配。纯函数，便于测试。
+- [x] **T009** `[P]` — 编写 GraphQL 响应 → `*model.Thread` 的翻译函数（如 `toThread`），含 reactions 映射、User 的 Login/URL、Discussion `AnsweredCommentID` 匹配。纯函数，便于测试。
   *文件*：`internal/github/translate.go`
   *依赖*：T008
 
-- [ ] **T010** — **[测试先行]** 为翻译函数 `toThread` 编写表格驱动单元测试，输入为构造好的 query 结构体（或 testdata JSON fixture），断言输出 `*model.Thread` 字段正确（含 PR Reviews、Discussion 采纳答案、reactions）。先于 T011 完成 → Red。
+- [x] **T010** — **[测试先行]** 为翻译函数 `toThread` 编写表格驱动单元测试，输入为构造好的 query 结构体（或 testdata JSON fixture），断言输出 `*model.Thread` 字段正确（含 PR Reviews、Discussion 采纳答案、reactions）。先于 T011 完成 → Red。
   *文件*：`internal/github/translate_test.go`
   *依赖*：T009
 
-- [ ] **T011** — 在 `Client.Fetch` 中按 `ref.Kind` 选择 query、执行、调用翻译函数，并实现**评论分页循环**直至 `hasNextPage == false`（FR-FETCH-2 / AC-10）。错误 `%w` 包装、限流错误透传（FR-AUTH-3）。使 T010 转 Green。
+- [x] **T011** — 在 `Client.Fetch` 中按 `ref.Kind` 选择 query、执行、调用翻译函数，并实现**评论分页循环**直至 `hasNextPage == false`（FR-FETCH-2 / AC-10）。错误 `%w` 包装、限流错误透传（FR-AUTH-3）。使 T010 转 Green。
   *文件*：`internal/github/client.go`
   *依赖*：T010
 
-- [ ] **T012** `[P]` — **[集成测试，可跳过]** 编写针对真实 GraphQL API 的集成测试，覆盖 spec AC-20（404→清晰错误+非零）、AC-21（限流透传）、AC-22（无 token 匿名可跑）。用 build tag `//go:build integration` 或 `GITHUB_TOKEN` 缺失时 `t.Skip`，确保默认 CI 不依赖网络（NFR-TEST-2）。
+- [x] **T012** `[P]` — **[集成测试，可跳过]** 编写针对真实 GraphQL API 的集成测试，覆盖 spec AC-20（404→清晰错误+非零）、AC-21（限流透传）、AC-22（无 token 匿名可跑）。用 build tag `//go:build integration` 或 `GITHUB_TOKEN` 缺失时 `t.Skip`，确保默认 CI 不依赖网络（NFR-TEST-2）。
   *文件*：`internal/github/client_integration_test.go`
   *依赖*：T011
 
