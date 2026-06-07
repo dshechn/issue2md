@@ -91,33 +91,33 @@
 
 > 目标：`*model.Thread` + `Options` → GFM 文档。纯函数，**只依赖 model**，用 fixture 表格驱动（NFR-TEST-1）。这是测试最密集的阶段。
 
-- [ ] **T013** `[P]` — 准备 testdata fixtures：三个 `*model.Thread` 构造样本（issue / pr / discussion），及其对应的**期望 Markdown 输出**（golden 文件），严格对照 spec §6.1/6.2/6.3。覆盖含/不含 reactions、含/不含采纳答案等情形。
+- [x] **T013** `[P]` — 准备 testdata fixtures：三个 `*model.Thread` 构造样本（issue / pr / discussion），及其对应的**期望 Markdown 输出**（golden 文件），严格对照 spec §6.1/6.2/6.3。覆盖含/不含 reactions、含/不含采纳答案等情形。
   *文件*：`internal/converter/testdata/`（如 `issue.golden.md`、`pr.golden.md`、`discussion.golden.md` 及构造样本）
   *依赖*：T002
 
-- [ ] **T014** — **[测试先行]** 编写 `converter.Convert` 的表格驱动 + golden 测试，对齐 spec §7.2 **AC-9~17**：
+- [x] **T014** — **[测试先行]** 编写 `converter.Convert` 的表格驱动 + golden 测试，对齐 spec §7.2 **AC-9~17**：
   - AC-9 评论计数与升序、AC-11 PR Reviews 单独成节且无 diff、AC-12 Discussion 答案顶部高亮 + 时间线原位、AC-13/14 reactions 开关、AC-15 `--link-users`、AC-16 时间格式 `YYYY-MM-DD HH:MM` 本地时区、AC-17 frontmatter 合法齐全。
   `Convert` 未实现 → Red。
   *文件*：`internal/converter/converter_test.go`
   *依赖*：T013
 
-- [ ] **T015** — 实现 `Options` 结构与 `Convert` 主函数框架（编排各 render 节，返回拼接结果）。（plan §5.2）
+- [x] **T015** — 实现 `Options` 结构与 `Convert` 主函数框架（编排各 render 节，返回拼接结果）。（plan §5.2）
   *文件*：`internal/converter/converter.go`
   *依赖*：T014
 
-- [ ] **T016** `[P]` — 实现内部 render helpers：`renderFrontmatter`（YAML 头 + 标题转义，AC-17）、`renderHeader`（H1 + 元信息 blockquote）。
+- [x] **T016** `[P]` — 实现内部 render helpers：`renderFrontmatter`（YAML 头 + 标题转义，AC-17）、`renderHeader`（H1 + 元信息 blockquote）。
   *文件*：`internal/converter/render.go`
   *依赖*：T015
 
-- [ ] **T017** `[P]` — 实现内部 render helpers：`renderComments`（`## 评论 (N)`、`### @作者 · 时间`、`---` 分隔、时间格式 AC-16）、`renderUser`（受 `LinkUsers` 控制，AC-15）、`renderReactions`（受 `Reactions` 控制、仅渲染计数>0，AC-13/14）。
+- [x] **T017** `[P]` — 实现内部 render helpers：`renderComments`（`## 评论 (N)`、`### @作者 · 时间`、`---` 分隔、时间格式 AC-16）、`renderUser`（受 `LinkUsers` 控制，AC-15）、`renderReactions`（受 `Reactions` 控制、仅渲染计数>0，AC-13/14）。
   *文件*：`internal/converter/render.go`
   *依赖*：T015（与 T016 同文件 → **不并行**，见下方提醒）
 
-- [ ] **T018** `[P]` — 实现类型特有 render：`renderReviews`（仅 PR，`## Reviews` 节 + 状态标注，AC-11）、`renderAnswer`（Discussion 采纳答案 `> [!IMPORTANT]` 高亮，AC-12）。
+- [x] **T018** `[P]` — 实现类型特有 render：`renderReviews`（仅 PR，`## Reviews` 节 + 状态标注，AC-11）、`renderAnswer`（Discussion 采纳答案 `> [!IMPORTANT]` 高亮，AC-12）。
   *文件*：`internal/converter/render_special.go`
   *依赖*：T015
 
-- [ ] **T019** — 跑通 T014 全部 AC（T016/T017/T018 完成后），确认 golden 测试全绿；按需 Refactor。
+- [x] **T019** — 跑通 T014 全部 AC（T016/T017/T018 完成后），确认 golden 测试全绿；按需 Refactor。
   *文件*：`internal/converter/*.go`
   *依赖*：T016, T017, T018
 
@@ -186,3 +186,10 @@ T001 ─┬─ T002 ─┬─ T003 ── T004
 - [ ] 所有跨边界错误 `fmt.Errorf("...: %w", err)`（宪法 3.1）。
 - [ ] 无全局变量，依赖显式注入（宪法 3.2）。
 - [ ] `converter` 不 import `github`；`model` 不 import 任何 internal 包（plan §3.1）。
+
+## 实施期决策记录 (Decisions Log)
+
+- **D-1（Phase 3 / T014）**：spec §6.1(Issue) 的评论之间用 `---` 分隔，而 §6.3(Discussion)
+  的评论之间无 `---`——spec 示例自身不一致。经确认，**统一为评论之间均加 `---` 分隔**
+  （采用 §6.1 样式：渲染规则不因类型而异、长讨论边界更清晰）。据此修正了
+  `discussion.golden.md`。后续若回写 spec，应同步把 §6.3 的评论间补上 `---`。
