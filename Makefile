@@ -9,7 +9,16 @@ WEB_BIN := $(BIN_DIR)/issue2mdweb
 # go 命令
 GO := go
 
-.PHONY: all build web test test-integration vet fmt tidy clean run help
+# Docker 镜像名与标签（可在命令行覆盖：make docker-build IMAGE=foo TAG=v1）
+IMAGE := issue2md
+TAG   := latest
+
+# 测试覆盖率产物
+COVER_PROFILE := coverage.out
+COVER_HTML    := coverage.html
+
+.PHONY: all build web test test-integration cover cover-html vet fmt tidy clean run \
+        docker-build docker-run help
 
 ## all: 默认目标——格式化、检查、测试、构建 CLI
 all: fmt vet test build
@@ -30,6 +39,16 @@ test:
 test-integration:
 	$(GO) test -tags=integration ./...
 
+## cover: 运行测试并在终端输出各包/函数覆盖率摘要
+cover:
+	$(GO) test -coverprofile=$(COVER_PROFILE) ./...
+	$(GO) tool cover -func=$(COVER_PROFILE)
+
+## cover-html: 生成 HTML 覆盖率报告到 coverage.html
+cover-html: cover
+	$(GO) tool cover -html=$(COVER_PROFILE) -o $(COVER_HTML)
+	@echo "覆盖率报告已生成：$(COVER_HTML)"
+
 ## vet: 静态检查
 vet:
 	$(GO) vet ./...
@@ -46,9 +65,18 @@ tidy:
 run: build
 	$(CLI_BIN) $(ARGS)
 
-## clean: 清理构建产物
+## docker-build: 构建生产镜像（多阶段 + distroless）到 $(IMAGE):$(TAG)
+docker-build:
+	DOCKER_BUILDKIT=1 docker build -t $(IMAGE):$(TAG) .
+
+## docker-run: 运行镜像 CLI（用法：make docker-run ARGS="<github-url> [选项]"；透传 GITHUB_TOKEN）
+docker-run:
+	docker run --rm -e GITHUB_TOKEN=$${GITHUB_TOKEN} $(IMAGE):$(TAG) $(ARGS)
+
+## clean: 清理构建产物与覆盖率报告
 clean:
 	rm -rf $(BIN_DIR)
+	rm -f $(COVER_PROFILE) $(COVER_HTML)
 
 ## help: 列出可用目标
 help:

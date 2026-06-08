@@ -1,0 +1,33 @@
+# 构建上下文裁剪：避免把无关文件传给 Docker daemon，
+# 既加速上下文传输，也防止源码/密钥/产物混入镜像。
+
+# 版本控制与 CI
+.git
+.gitignore
+.github
+
+# 构建产物（二进制在镜像内重新编译）
+/bin
+/out
+
+# 测试与开发噪音
+*_test.go
+*.out
+*.test
+coverage*
+*.log
+
+# 编辑器 / 工具 / AI 协作配置
+.idea
+.vscode
+.claude
+.DS_Store
+
+# 文档与规格（不参与编译，减小上下文）
+*.md
+specs
+docs
+
+# 容器相关自身
+Dockerfile
+.dockerignore
