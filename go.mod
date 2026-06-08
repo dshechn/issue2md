@@ -8,3 +8,4 @@ require (
 )
 
 require github.com/shurcooL/graphql v0.0.0-20240915155400-7ee5256398cf // indirect
+
